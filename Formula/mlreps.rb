@@ -11,27 +11,27 @@
 class Mlreps < Formula
   desc "Codebase auditor: reads a repository and reports what a change to it would reach"
   homepage "https://www.mlreps.com"
-  version "1.1.0"
+  version "1.1.1"
   license :cannot_represent # FSL-1.1-ALv2 — source-available, not OSI-approved
   on_macos do
     on_arm do
-      url "https://github.com/mlreps/cli/releases/download/v1.1.0/mlreps-1.1.0-darwin-arm64.tar.gz"
-      sha256 "b5948a269f380fb7c9163e5e2ff02c658574a413e71be7160752440a90d9f7bc"
+      url "https://github.com/mlreps/cli/releases/download/v1.1.1/mlreps-1.1.1-darwin-arm64.tar.gz"
+      sha256 "8266f32b88e32fb8ec98189118e213168918e56979cc704d2577c07682d9a2aa"
     end
     on_intel do
-      url "https://github.com/mlreps/cli/releases/download/v1.1.0/mlreps-1.1.0-darwin-x64.tar.gz"
-      sha256 "cba81c911ab3ed3fa5d51a7c6d5eb43823d015a3e4233ef55050947f43ed7677"
+      url "https://github.com/mlreps/cli/releases/download/v1.1.1/mlreps-1.1.1-darwin-x64.tar.gz"
+      sha256 "efbb2749f435e086cb2a05016e404a392e3619563e84605014c6755d64434d80"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mlreps/cli/releases/download/v1.1.0/mlreps-1.1.0-linux-arm64.tar.gz"
-      sha256 "760c0d7b4caaf410dda075842f108b93f7528ee4a34154995932d7a31dc8e82c"
+      url "https://github.com/mlreps/cli/releases/download/v1.1.1/mlreps-1.1.1-linux-arm64.tar.gz"
+      sha256 "807b82a324f7e03d3c911cb719d0da43670bf477bade3bf70e1e2cb474250455"
     end
     on_intel do
-      url "https://github.com/mlreps/cli/releases/download/v1.1.0/mlreps-1.1.0-linux-x64.tar.gz"
-      sha256 "6c9eeff0f35d1ff793ef307944ecd11ec0dcacea64caa78ca38a8f43fa5f17f5"
+      url "https://github.com/mlreps/cli/releases/download/v1.1.1/mlreps-1.1.1-linux-x64.tar.gz"
+      sha256 "073c2665192e0809bc7c5b1ae0a8e3d02944876c277d909365be99cd2d86652f"
     end
   end
 
@@ -47,12 +47,13 @@ class Mlreps < Formula
     <<~EOS
       this formula serves macOS and Linux builds. There is no Windows build; the npm package runs there.
       Your source never leaves this machine — not with any flag. A report of the graph it built is
-      sent only with: mlreps scan . --upload-report, or on every scan once you agree to it in setup.
+      sent only with: mlreps scan . --upload-report — or, from a terminal, on every scan once you
+      agree to it in setup. In CI the flag is the only way.
     EOS
   end
 
   test do
-    assert_match "1.1.0", shell_output("#{bin}/mlreps --version")
+    assert_match "1.1.1", shell_output("#{bin}/mlreps --version")
     # ⚠ IT READS SOMETHING, NOT ONLY STARTS. A binary whose lib files went missing still prints a version.
     #
     # ⚠ AND IT ASSERTS NO COUNT WITH A NOUN THAT AGREES WITH IT, which is what broke `brew test` on
