@@ -11,27 +11,27 @@
 class Mlreps < Formula
   desc "Codebase auditor: reads a repository and reports what a change to it would reach"
   homepage "https://www.mlreps.com"
-  version "1.1.1"
+  version "1.2.0"
   license :cannot_represent # FSL-1.1-ALv2 — source-available, not OSI-approved
   on_macos do
     on_arm do
-      url "https://github.com/mlreps/cli/releases/download/v1.1.1/mlreps-1.1.1-darwin-arm64.tar.gz"
-      sha256 "8266f32b88e32fb8ec98189118e213168918e56979cc704d2577c07682d9a2aa"
+      url "https://github.com/mlreps/cli/releases/download/v1.2.0/mlreps-1.2.0-darwin-arm64.tar.gz"
+      sha256 "361224a4a0af1d10e3cf5a2adcca71b13df9286dcb5dc4f2b2910361da5d6f18"
     end
     on_intel do
-      url "https://github.com/mlreps/cli/releases/download/v1.1.1/mlreps-1.1.1-darwin-x64.tar.gz"
-      sha256 "efbb2749f435e086cb2a05016e404a392e3619563e84605014c6755d64434d80"
+      url "https://github.com/mlreps/cli/releases/download/v1.2.0/mlreps-1.2.0-darwin-x64.tar.gz"
+      sha256 "56b694c61bf51533dfdbb279071555f2051983d5523c4d77cc244d1e44512f83"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mlreps/cli/releases/download/v1.1.1/mlreps-1.1.1-linux-arm64.tar.gz"
-      sha256 "807b82a324f7e03d3c911cb719d0da43670bf477bade3bf70e1e2cb474250455"
+      url "https://github.com/mlreps/cli/releases/download/v1.2.0/mlreps-1.2.0-linux-arm64.tar.gz"
+      sha256 "891bb977e5ddce6cc05f083c1a650e95754d7459712fb54b527f1fd52e150f38"
     end
     on_intel do
-      url "https://github.com/mlreps/cli/releases/download/v1.1.1/mlreps-1.1.1-linux-x64.tar.gz"
-      sha256 "073c2665192e0809bc7c5b1ae0a8e3d02944876c277d909365be99cd2d86652f"
+      url "https://github.com/mlreps/cli/releases/download/v1.2.0/mlreps-1.2.0-linux-x64.tar.gz"
+      sha256 "915650e1e0d1ee0544f61311192f8a26d855179f993578eb601dbb3f12ee495a"
     end
   end
 
@@ -53,7 +53,7 @@ class Mlreps < Formula
   end
 
   test do
-    assert_match "1.1.1", shell_output("#{bin}/mlreps --version")
+    assert_match "1.2.0", shell_output("#{bin}/mlreps --version")
     # ⚠ IT READS SOMETHING, NOT ONLY STARTS. A binary whose lib files went missing still prints a version.
     #
     # ⚠ AND IT ASSERTS NO COUNT WITH A NOUN THAT AGREES WITH IT, which is what broke `brew test` on
@@ -70,6 +70,26 @@ class Mlreps < Formula
     # is the line `refute_match` watches and the only output that tells the two installs apart.
     (testpath/"b.ts").write("export function twice(xs: number[]): number[] {\n  return xs.concat(xs);\n}\n")
     (testpath/"a.ts").write("import { twice } from './b';\n\nexport function run(): number {\n  return twice([1, 2]).slice(0, 1).length;\n}\n")
+    # ⚠ A SCAN ASKS FOR AN MLREPS ACCOUNT BEFORE IT READS, AND A FORMULA TEST HAS NONE. This answers that one
+    # question on localhost so the test can check what the install reads; nothing is uploaded.
+    require "socket"
+    port = free_port
+    server = TCPServer.new("127.0.0.1", port)
+    Thread.new do
+      loop do
+        client = server.accept
+        length = 0
+        while (line = client.gets) && line != "\r\n"
+          length = line.split(":", 2).last.to_i if line.downcase.start_with?("content-length:")
+        end
+        client.read(length)
+        body = '{"ok":true,"lease":"brew.test","expiresInSeconds":300}'
+        client.write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: #{body.bytesize}\r\nConnection: close\r\n\r\n#{body}")
+        client.close
+      end
+    end
+    ENV["MLREPS_ENDPOINT"] = "http://127.0.0.1:#{port}"
+    ENV["MLREPS_API_KEY"] = "mlrp_brew_test_not_a_real_key"
     out = shell_output("#{bin}/mlreps scan #{testpath}")
     assert_match "5 nodes", out
     assert_match "2 connections", out
