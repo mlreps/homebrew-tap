@@ -11,27 +11,27 @@
 class Mlreps < Formula
   desc "Codebase auditor: reads a repository and reports what a change to it would reach"
   homepage "https://www.mlreps.com"
-  version "1.2.0"
+  version "1.3.0"
   license :cannot_represent # FSL-1.1-ALv2 — source-available, not OSI-approved
   on_macos do
     on_arm do
-      url "https://github.com/mlreps/cli/releases/download/v1.2.0/mlreps-1.2.0-darwin-arm64.tar.gz"
-      sha256 "361224a4a0af1d10e3cf5a2adcca71b13df9286dcb5dc4f2b2910361da5d6f18"
+      url "https://github.com/mlreps/cli/releases/download/v1.3.0/mlreps-1.3.0-darwin-arm64.tar.gz"
+      sha256 "4c53cd2ff92d6ad2504ca076dd70f01a77eb102cb03e9345bac84bcf46efbfb4"
     end
     on_intel do
-      url "https://github.com/mlreps/cli/releases/download/v1.2.0/mlreps-1.2.0-darwin-x64.tar.gz"
-      sha256 "56b694c61bf51533dfdbb279071555f2051983d5523c4d77cc244d1e44512f83"
+      url "https://github.com/mlreps/cli/releases/download/v1.3.0/mlreps-1.3.0-darwin-x64.tar.gz"
+      sha256 "b89b41c3c56592ea0a3b1ee446e375c9c69f7f68e21c825a5c9cd6e3d8001dc9"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mlreps/cli/releases/download/v1.2.0/mlreps-1.2.0-linux-arm64.tar.gz"
-      sha256 "891bb977e5ddce6cc05f083c1a650e95754d7459712fb54b527f1fd52e150f38"
+      url "https://github.com/mlreps/cli/releases/download/v1.3.0/mlreps-1.3.0-linux-arm64.tar.gz"
+      sha256 "c459726b8cafc04af9148fbb51b2d5dd66455046fbf141972cdd5f9b6216fdb8"
     end
     on_intel do
-      url "https://github.com/mlreps/cli/releases/download/v1.2.0/mlreps-1.2.0-linux-x64.tar.gz"
-      sha256 "915650e1e0d1ee0544f61311192f8a26d855179f993578eb601dbb3f12ee495a"
+      url "https://github.com/mlreps/cli/releases/download/v1.3.0/mlreps-1.3.0-linux-x64.tar.gz"
+      sha256 "60a6f5c37f3141b220d503047a1e9ce541e0517611110199eb231be74a0bb0e1"
     end
   end
 
@@ -53,7 +53,7 @@ class Mlreps < Formula
   end
 
   test do
-    assert_match "1.2.0", shell_output("#{bin}/mlreps --version")
+    assert_match "1.3.0", shell_output("#{bin}/mlreps --version")
     # ⚠ IT READS SOMETHING, NOT ONLY STARTS. A binary whose lib files went missing still prints a version.
     #
     # ⚠ AND IT ASSERTS NO COUNT WITH A NOUN THAT AGREES WITH IT, which is what broke `brew test` on
