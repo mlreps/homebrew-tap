@@ -46,9 +46,8 @@ class Mlreps < Formula
   def caveats
     <<~EOS
       this formula serves macOS and Linux builds. There is no Windows build; the npm package runs there.
-      Your source never leaves this machine — not with any flag. A report of the graph it built is
-      sent only with: mlreps scan . --upload-report — or, from a terminal, on every scan once you
-      agree to it in setup. In CI the flag is the only way.
+      Your source never leaves this machine — not with any flag. A report is sent only with
+      --upload-report; setup, and the CI files it writes, use it. A plain scan stays on this machine.
     EOS
   end
 
